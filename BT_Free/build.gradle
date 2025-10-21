@@ -1,8 +1,9 @@
 apply plugin: 'com.android.application'
 
 android {
-	compileSdkVersion 27
-	buildToolsVersion '27.0.3'
+	namespace 'com.happygoatstudios.bt'
+	compileSdk 35
+
 	signingConfigs {
     		release {
         		storeFile file("../BTLib/key/bt_privatekey.keystore")
@@ -13,8 +14,8 @@ android {
 	}
 
 	defaultConfig {
-		minSdkVersion 14
-		targetSdkVersion 27
+		minSdkVersion 21
+		targetSdkVersion 35
 		versionCode 223
 		versionName "2.1"
 	}
@@ -24,7 +25,7 @@ android {
 			minifyEnabled true
 			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
 			signingConfig signingConfigs.release
-		}	
+		}
 
 		debug {
             		debuggable true
@@ -50,11 +51,11 @@ android {
         		exclude "**/*.xml"
         		exclude "**/*.cfg"
         		exclude "**/config.lua"
-    		}	
+    		}
     		into "./assets/share/lua/5.1/"
 	}
 dependencies {
 	copyButtonEx
-	compile project(":BTLib")
+	implementation project(":BTLib")
 }
 
